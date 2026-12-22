@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>174428667+wireless-cable@users.noreply.github.com</email>
+		<name>Cable Wireless</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">wireless-cable/sjurygg2go</remote-id>
+	</upstream>
+</pkgmetadata>

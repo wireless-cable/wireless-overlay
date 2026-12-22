@@ -1,0 +1,35 @@
+# Runs pkgcheck on the overlay. The result is advice: nothing is deployed from here.
+name: pkgcheck
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pkgcheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # The digest selects each image. The tag only shows the version.
+    env:
+      PKGCHECK_IMAGE: ghcr.io/pkgcore/pkgcheck:0.10.50@sha256:a5b11652f5174638a23cde91d193eae9b7f93ec5923d32cdffafb9f474a5fdf8
+      GENTOO_IMAGE: docker.io/gentoo/portage:20261213@sha256:621d5f8d60431f8d7e57f61719a2e7ff05ca929768d868760204ca218d13aa58
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Docker fills a new named volume with the files that the image has at the mount path.
+      - name: Get the Gentoo repository snapshot
+        run: docker run --rm -v gentoo:/var/db/repos/gentoo "${GENTOO_IMAGE}"
+      # The overlay has the master gentoo. With no /etc/portage in the image, pkgcore looks for this master in
+      # ~/.cache/pkgcore/repos/gentoo. pkgcheck runs the global code of each ebuild, also of a pull request, so the
+      # container has no network and cannot write to the checkout.
+      - name: Run pkgcheck
+        run: >-
+          docker run --rm --network none
+          -v gentoo:/root/.cache/pkgcore/repos/gentoo:ro
+          -v "${GITHUB_WORKSPACE}:/wireless:ro" -w /wireless
+          "${PKGCHECK_IMAGE}" pkgcheck scan --exit error
