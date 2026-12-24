@@ -25,7 +25,8 @@ The overlay holds ebuilds, metadata and the tools that check them.
 - [5. Packages](#5-packages)
   - [5.1 sjurygg-cast](#51-sjurygg-cast)
   - [5.2 sjurygg2go](#52-sjurygg2go)
-  - [5.3 ghostviews (later release)](#53-ghostviews-later-release)
+  - [5.3 vernicia](#53-vernicia)
+  - [5.4 ghostviews (later release)](#54-ghostviews-later-release)
 - [6. Versions of an ebuild](#6-versions-of-an-ebuild)
 - [7. Public export](#7-public-export)
 - [8. Trust boundaries](#8-trust-boundaries)
@@ -81,8 +82,8 @@ release version, or the live version of the newest source.
 - The overlay layout, with `repo_name` `wireless`.
 - The package `media-video/sjurygg`, moved from the overlay `sjurygg`.
 - The package `media-video/sjurygg2go`.
-- The ebuilds of `media-video/sjurygg`: 1.2.0 and 9999. It has no 1.1.0 ebuild, because sjurygg 1.1.0 has known
-  weaknesses that 1.2.0 fixes.
+- The ebuilds of `media-video/sjurygg`: 1.2.1 and 9999. It has no 1.1.0 ebuild and no 1.2.0 ebuild, because these
+  releases have known weaknesses that 1.2.1 fixes.
 - The ebuilds of `media-video/sjurygg2go`: 1.1.0, 1.1.1 and 9999.
 - When a package has a newer release at the time of the first publish, also the ebuild of that release. The first
   release has no 1.0.0 ebuild.
@@ -213,9 +214,9 @@ release version, or the live version of the newest source.
 > **Tests:** (planned) IT-PKG-010, (planned) MV-PKG-010
 
 > **REQ-PKG-011 (MUST)** — Dependency on sjurygg-cast.
-> **Requirement:** The ebuild MUST have a runtime dependency on `media-video/sjurygg` 1.2.0 or later. The host connects
-> to the daemon `sjuryggd`. The versions before 1.2.0 have weaknesses that 1.2.0 fixes.
-> **Acceptance:** `RDEPEND` of the ebuild has `>=media-video/sjurygg-1.2.0`. The test finds the package name. A review
+> **Requirement:** The ebuild MUST have a runtime dependency on `media-video/sjurygg` 1.2.1 or later. The host connects
+> to the daemon `sjuryggd`. The versions before 1.2.1 have weaknesses that 1.2.1 fixes.
+> **Acceptance:** `RDEPEND` of the ebuild has `>=media-video/sjurygg-1.2.1`. The test finds the package name. A review
 > checks the version.
 > **Tests:** UT-PKG-011 (`tools/check-tree.py`, run by `sh tools/gate-container.sh pkgcheck`)
 
@@ -226,7 +227,22 @@ release version, or the live version of the newest source.
 > the output of `emerge` in the gate container (not `--quiet`).
 > **Tests:** (planned) IT-PKG-012
 
-### 5.3 ghostviews (later release)
+### 5.3 vernicia
+
+> **REQ-PKG-020 (MUST)** — Package media-gfx/vernicia.
+> **Requirement:** The overlay MUST have the package `media-gfx/vernicia`. It builds only `vernicia` and
+> `vernicia-helper` of the repository `wireless-cable/vernicia`, with the default features. It has only the live ebuild
+> until upstream has a release tag.
+> **Acceptance:** `sh tools/gate-container.sh emerge` builds and installs both programs in `/usr/bin`, and
+> `vernicia --help` exits 0. The ebuild does not turn on the features `it`, `uitest` or `perf`.
+> **Tests:** IT-PKG-020, (planned) MV-PKG-020
+
+> **REQ-PKG-021 (MUST)** — Tests of media-gfx/vernicia.
+> **Requirement:** Each ebuild of `media-gfx/vernicia` MUST have `RESTRICT="test"`. The upstream project runs the tests.
+> **Acceptance:** `grep -q '^RESTRICT="test"'` succeeds on each ebuild.
+> **Tests:** (planned) UT-PKG-021
+
+### 5.4 ghostviews (later release)
 
 > **REQ-PKG-030 (MAY)** — Package ghostviews.
 > **Requirement:** Release: later. The overlay MAY have the package ghostviews, when the project ghostviews has a
@@ -243,11 +259,11 @@ release version, or the live version of the newest source.
 > `https://github.com/wireless-cable/` and the crates (`CRATES`). It SHOULD rename the tag archive with
 > `-> ${P}.tar.gz`. One exception: with the approval of the owner, the overlay has no ebuild for a release with a known
 > weakness that a newer release fixes. The first release has the versions of *Scope of the first release*. It has no
-> 1.0.0 ebuild, and no 1.1.0 ebuild of `media-video/sjurygg`.
+> 1.0.0 ebuild, and no 1.1.0 ebuild and no 1.2.0 ebuild of `media-video/sjurygg`.
 > **Acceptance:** The version of the ebuild equals the tag without the leading `v`. `SRC_URI` names the tag archive.
-> The files `sjurygg-1.2.0.ebuild`, `sjurygg2go-1.1.0.ebuild` and `sjurygg2go-1.1.1.ebuild` exist. At the first
-> publish, each package has the ebuild of its newest release. No `*-1.0.0.ebuild` and no `sjurygg-1.1.0.ebuild`
-> exists.
+> The files `sjurygg-1.2.1.ebuild`, `sjurygg2go-1.1.0-r1.ebuild` and `sjurygg2go-1.1.1-r1.ebuild` exist. At the
+> first publish, each package has the ebuild of its newest release. No `*-1.0.0.ebuild`, no `sjurygg-1.1.0.ebuild`
+> and no `sjurygg-1.2.0.ebuild` exists.
 > **Tests:** UT-VER-001 (`tools/check-tree.py`, run by `sh tools/gate-container.sh pkgcheck`)
 
 > **REQ-VER-002 (MUST)** — Manifest checksums.
@@ -340,10 +356,13 @@ release version, or the live version of the newest source.
 
 > **REQ-PUB-007 (MUST)** — No merge in the public repository.
 > **Requirement:** Nobody merges a pull request in the public repository. A contribution comes in as a patch and passes
-> the gate. The public `main` MUST have branch protection: no force push and no deletion.
-> **Acceptance:** The branch protection settings of the public repository show this. The command
+> the gate. The public `main` MUST have branch protection: no force push and no deletion. It MUST also have the rule
+> "require linear history". GitHub keeps a minimum of one merge method on, so only the merge commit stays on, and the rule
+> refuses a merge commit.
+> **Acceptance:** The branch protection settings and the ruleset of the public repository show this. The command
 > `gh api repos/wireless-cable/wireless-overlay -q '[.allow_merge_commit,.allow_squash_merge,.allow_rebase_merge]'`
-> gives `[false,false,false]`. The branch protection has no "require a pull request" rule, because the export pushes to
+> gives `[true,false,false]`. The command `gh api repos/wireless-cable/wireless-overlay/rules/branches/main -q '.[].type'`
+> gives `required_linear_history`. The branch protection has no "require a pull request" rule, because the export pushes to
 > `main`. A contribution as a patch has the review of REQ-SEC-011.
 > **Tests:** (planned) MV-PUB-007
 
@@ -435,7 +454,8 @@ release version, or the live version of the newest source.
 > **REQ-TST-002 (MUST)** — Build check.
 > **Requirement:** For each ebuild that changed against `main`, `emerge --oneshot` with `FEATURES=test` MUST pass in new
 > rootless podman containers of the gate image (from `gentoo/stage3`). The gate image accepts `~amd64` and `**` for
-> `*/*::wireless` only, so that the live ebuilds build. The static checks UT-ARC-002, UT-ARC-003 and UT-VER-004 hold the
+> `*/*::wireless` only, so that the live ebuilds build. One exception: `dev-lang/rust-bin` in the version that an ebuild
+> of `::wireless` needs, when `::gentoo` has it only as `~amd64`. The static checks UT-ARC-002, UT-ARC-003 and UT-VER-004 hold the
 > keywords of the tree, and no release ebuild depends on a live ebuild. The dependencies come as stable binary packages
 > from the Gentoo binhost, with a signature check. A dependency with no matching binary package builds from the Manifest-pinned source of the snapshot. Each `emerge -p` line of this document means this setting. A live
 > `-9999` ebuild builds only when its upstream repository is reachable. The ebuild of `media-video/sjurygg` has

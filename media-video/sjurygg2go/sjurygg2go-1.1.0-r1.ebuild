@@ -131,9 +131,9 @@ IUSE="test"
 RESTRICT="!test? ( test )"
 
 # The host connects to sjuryggd on the session bus and starts sjurygg-gtk. Cargo.lock pins the D-Bus interface of a
-# sjurygg release, so a live sjurygg is not a match. sjurygg before 1.2.0 has known weaknesses in web casts.
+# sjurygg release, so a live sjurygg is not a match. sjurygg before 1.2.1 has known weaknesses in web casts.
 RDEPEND="
-	>=media-video/sjurygg-1.2.0
+	>=media-video/sjurygg-1.2.1
 	<media-video/sjurygg-9999
 "
 # tests/host.rs starts a private dbus-daemon.

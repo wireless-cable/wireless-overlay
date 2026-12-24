@@ -13,7 +13,7 @@ EGIT_REPO_URI="https://github.com/wireless-cable/sjurygg-cast.git"
 EGIT_SUBMODULES=()
 
 LICENSE="GPL-3+"
-# The licenses of the crates: the list of pycargoebuild for the tag v1.2.0 (sjurygg-1.2.0.ebuild).
+# The licenses of the crates: the list of pycargoebuild for the tag v1.2.1 (sjurygg-1.2.1.ebuild).
 LICENSE+=" Apache-2.0 Apache-2.0-with-LLVM-exceptions BSD ISC MIT Unicode-3.0 ZLIB"
 SLOT="0"
 # sjurygg-gtk is always built: it has the device picker, also for KDE Plasma and sjurygg-qt.
@@ -30,9 +30,11 @@ DEPEND="
 	)
 "
 # ffmpeg converts the files that the receiver cannot play: with x264, or with VAAPI on the GPU.
-# bwrap is the sandbox of ffmpeg and ffprobe.
+# bwrap is the sandbox of ffmpeg and ffprobe. Before 0.10 it has no --ro-bind-fd: then ffmpeg can write to the media
+# file that it reads. 0.12 also fixes CVE-2026-87766, about symbolic links in a bound folder. By a read of the
+# sjurygg source, that weakness does not affect the bwrap calls of sjurygg.
 RDEPEND="${DEPEND}
-	sys-apps/bubblewrap
+	>=sys-apps/bubblewrap-0.12
 	sys-apps/dbus
 	|| (
 		media-video/ffmpeg[x264]

@@ -4,6 +4,7 @@
 
 | Package | What it is |
 |---|---|
+| `media-gfx/vernicia` | Photo organizer. It opens photos only in a sandbox. |
 | `media-video/sjurygg` | Casts local files from the file manager to Google Cast and FCast devices. |
 | `media-video/sjurygg2go` | Native messaging host of the sjurygg2go browser extension. It uses `media-video/sjurygg`. |
 
@@ -28,18 +29,26 @@
    to a file in it. A system that accepts `~amd64` for all packages does not need these lines.
 
    ```text
+   media-gfx/vernicia::wireless ~amd64
    media-video/sjurygg::wireless ~amd64
    media-video/sjurygg2go::wireless ~amd64
    ```
 
+   `media-gfx/vernicia` and its live ebuild need Rust 1.100 or later. When `::gentoo` has that version only with the
+   keyword `~amd64`, also add one of these two lines: `dev-lang/rust-bin ~amd64` or `dev-lang/rust ~amd64`.
+
 5. Install the package that you want.
 
    ```sh
+   sudo emerge -av media-gfx/vernicia::wireless
    sudo emerge -av media-video/sjurygg::wireless
    sudo emerge -av media-video/sjurygg2go::wireless
    ```
 
 `media-video/sjurygg` has the USE flags `kde` (Dolphin and Plasma) and `nautilus`.
+
+To run, `media-gfx/vernicia` needs Linux 6.12 or later with Landlock turned on. `uname -r` shows the version. The output
+of `cat /sys/kernel/security/lsm` must have the word `landlock`.
 
 ### Live ebuilds
 
@@ -50,18 +59,25 @@ A `9999` ebuild builds the newest source of the upstream repository. It has no k
    ```text
    =media-video/sjurygg-9999::wireless **
    =media-video/sjurygg2go-9999::wireless **
+   =media-gfx/vernicia-9999::wireless **
    ```
+
+   For `media-gfx/vernicia`, also read the note about Rust in step 4 of [Install](#install).
 
 2. Install it.
 
    ```sh
    sudo emerge -av '=media-video/sjurygg-9999::wireless'
    sudo emerge -av '=media-video/sjurygg2go-9999::wireless'
+   sudo emerge -av '=media-gfx/vernicia-9999::wireless'
    ```
 
 A live package does not update itself. Run `emerge` again to build the newest source.
 
-`sjurygg2go` needs `media-video/sjurygg` 1.2.0 or later. You cannot install a release version of `sjurygg2go` together
+If you built `sjurygg-9999` before the release of sjurygg 1.2.1, build it again. The older build does not have the
+security fixes of 1.2.1.
+
+`sjurygg2go` needs `media-video/sjurygg` 1.2.1 or later. You cannot install a release version of `sjurygg2go` together
 with `sjurygg-9999`. The live `sjurygg2go` works with a release version of `sjurygg` or with `sjurygg-9999`. For a
 release version, keep the `media-video/sjurygg` line of the [Install](#install) steps.
 

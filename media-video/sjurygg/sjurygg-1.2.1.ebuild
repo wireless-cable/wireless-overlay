@@ -358,9 +358,11 @@ DEPEND="
 	)
 "
 # ffmpeg converts the files that the receiver cannot play: with x264, or with VAAPI on the GPU.
-# bwrap is the sandbox of ffmpeg and ffprobe.
+# bwrap is the sandbox of ffmpeg and ffprobe. Before 0.10 it has no --ro-bind-fd: then ffmpeg can write to the media
+# file that it reads. 0.12 also fixes CVE-2026-87766, about symbolic links in a bound folder. By a read of the
+# sjurygg source, that weakness does not affect the bwrap calls of sjurygg.
 RDEPEND="${DEPEND}
-	sys-apps/bubblewrap
+	>=sys-apps/bubblewrap-0.12
 	sys-apps/dbus
 	|| (
 		media-video/ffmpeg[x264]
@@ -380,9 +382,9 @@ BDEPEND="
 "
 
 src_compile() {
-	# The tag archive has no git history. build.rs takes the commit of the tag v1.2.0 from this variable.
+	# The tag archive has no git history. build.rs takes the commit of the tag v1.2.1 from this variable.
 	# Change it with each new version: the short hash of the tag commit.
-	export SJURYGG_BUILD_COMMIT=0773509
+	export SJURYGG_BUILD_COMMIT=c2e2077
 	local pkgs=( -p sjuryggd -p sjurygg -p sjurygg-gtk )
 	use kde && pkgs+=( -p sjurygg-qt )
 	cargo_src_compile "${pkgs[@]}"

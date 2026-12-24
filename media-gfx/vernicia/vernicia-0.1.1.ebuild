@@ -1,0 +1,402 @@
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+CRATES="
+	addr2line@0.27.1
+	adler2@2.0.1
+	adler32@1.2.0
+	alloc-no-stdlib@2.0.4
+	alloc-stdlib@0.2.4
+	allocator-api2@0.2.22
+	android_system_properties@0.1.7
+	async-broadcast@0.7.2
+	async-channel@2.5.0
+	async-executor@1.14.1
+	async-io@2.7.0
+	async-lock@3.5.0
+	async-process@2.6.0
+	async-recursion@1.2.0
+	async-signal@0.2.15
+	async-task@4.8.0
+	async-trait@0.1.92
+	atomic-waker@1.1.2
+	atomic_refcell@0.1.14
+	atspi-common@0.14.0
+	atspi-connection@0.14.0
+	atspi-proxies@0.14.0
+	atspi@0.30.0
+	autocfg@1.5.2
+	backtrace@0.3.77
+	bitflags@2.13.2
+	bitstream-io@4.10.0
+	block-buffer@0.12.3
+	blocking@1.7.0
+	brotli-decompressor@5.0.3
+	bumpalo@3.20.4
+	bytemuck@1.25.2
+	byteorder-lite@0.1.0
+	byteorder@1.5.1
+	cairo-rs@0.22.11
+	cairo-sys-rs@0.22.9
+	cc@1.15.0
+	cfg-expr@0.20.11
+	cfg-if@1.0.5
+	chrono@0.4.46
+	cobs@0.3.0
+	color_quant@1.1.0
+	concurrent-queue@2.5.0
+	const-oid@0.10.3
+	core-foundation-sys@0.8.7
+	cpufeatures@0.3.2
+	crc32fast@1.5.6
+	crossbeam-deque@0.8.8
+	crossbeam-epoch@0.9.21
+	crossbeam-utils@0.8.23
+	crunchy@0.2.4
+	crypto-common@0.2.2
+	dary_heap@0.3.9
+	digest@0.11.3
+	document-features@0.2.12
+	either@1.19.0
+	embedded-io@0.4.0
+	embedded-io@0.6.1
+	endi@1.1.1
+	enumflags2@0.7.12
+	enumflags2_derive@0.7.12
+	enumn@0.1.14
+	equivalent@1.0.3
+	errno@0.3.15
+	event-listener-strategy@0.5.4
+	event-listener@5.4.2
+	fallible-iterator@0.3.0
+	fallible-streaming-iterator@0.1.9
+	fast_image_resize@6.2.0
+	fastrand@2.5.0
+	fax@0.2.7
+	fdeflate@0.3.7
+	field-offset@0.3.7
+	find-msvc-tools@0.1.18
+	flate2@1.1.11
+	foldhash@0.2.0
+	four-cc@0.4.0
+	futures-channel@0.3.34
+	futures-core@0.3.34
+	futures-executor@0.3.34
+	futures-io@0.3.34
+	futures-lite@2.7.0
+	futures-macro@0.3.34
+	futures-sink@0.3.34
+	futures-task@0.3.34
+	futures-util@0.3.34
+	gdk-pixbuf-sys@0.22.9
+	gdk-pixbuf@0.22.11
+	gdk4-sys@0.11.5
+	gdk4-win32-sys@0.11.5
+	gdk4-win32@0.11.5
+	gdk4@0.11.5
+	getrandom@0.4.4
+	gif@0.14.2
+	gimli@0.34.1
+	gio-sys@0.22.11
+	gio@0.22.11
+	glib-macros@0.22.11
+	glib-sys@0.22.11
+	glib-unix-sys@0.22.9
+	glib-unix@0.22.8
+	glib@0.22.11
+	glob@0.3.4
+	gobject-sys@0.22.9
+	graphene-rs@0.22.8
+	graphene-sys@0.22.9
+	gsk4-sys@0.11.5
+	gsk4@0.11.5
+	gst-plugin-gtk4@0.15.2
+	gst-plugin-version-helper@0.8.4
+	gstreamer-app-sys@0.25.4
+	gstreamer-app@0.25.2
+	gstreamer-audio-sys@0.25.4
+	gstreamer-audio@0.25.4
+	gstreamer-base-sys@0.25.4
+	gstreamer-base@0.25.4
+	gstreamer-gl-sys@0.25.4
+	gstreamer-gl@0.25.4
+	gstreamer-pbutils-sys@0.25.4
+	gstreamer-pbutils@0.25.4
+	gstreamer-sys@0.25.4
+	gstreamer-video-sys@0.25.4
+	gstreamer-video@0.25.4
+	gstreamer@0.25.4
+	gtk4-macros@0.11.5
+	gtk4-sys@0.11.5
+	gtk4@0.11.5
+	half@2.7.1
+	hashbrown@0.16.1
+	hashbrown@0.17.2
+	hashlink@0.12.3
+	heck@0.5.0
+	hermit-abi@0.5.3
+	hex@0.4.3
+	hybrid-array@0.4.16
+	iana-time-zone-haiku@0.1.2
+	iana-time-zone@0.1.65
+	image-webp@0.2.5
+	image@0.25.10
+	indexmap@2.15.0
+	inotify-sys@0.1.8
+	inotify@0.11.5
+	itertools@0.14.0
+	itertools@0.15.0
+	js-sys@0.3.107
+	jxl-bitstream@1.1.0
+	jxl-coding@1.0.1
+	jxl-color@0.11.0
+	jxl-frame@0.13.3
+	jxl-grid@0.6.2
+	jxl-image@0.13.0
+	jxl-jbr@0.2.1
+	jxl-modular@0.11.3
+	jxl-oxide-common@1.0.0
+	jxl-oxide@0.12.6
+	jxl-render@0.12.4
+	jxl-threadpool@1.0.0
+	jxl-vardct@0.11.1
+	kamadak-exif@0.6.2
+	kqueue-sys@1.1.2
+	kqueue@1.2.1
+	kstring@2.0.5
+	landlock@0.4.8
+	lazy_static@1.5.1
+	libadwaita-sys@0.9.2
+	libadwaita@0.9.2
+	libc@0.2.191
+	libflate@2.3.3
+	libflate_lz77@2.3.0
+	libheif-rs@3.1.0
+	libheif-sys@5.4.0+1.23.7
+	libshumate-sys@0.8.1
+	libshumate@0.8.1
+	libsqlite3-sys@0.41.0
+	linux-raw-sys@0.12.1
+	litrs@1.1.0
+	log@0.4.35
+	md5@0.8.1
+	memchr@2.8.4
+	memmap2@0.9.12
+	memoffset@0.9.1
+	miniz_oxide@0.8.9
+	miniz_oxide@0.9.1
+	mio@1.2.6
+	moxcms@0.8.2
+	moxcms@0.9.3
+	muldiv@1.0.1
+	multiversion-macros@0.8.1
+	multiversion@0.8.1
+	mutate_once@0.1.2
+	no_std_io2@0.9.4
+	notify-types@2.3.1
+	notify@9.0.1
+	num-bigint@0.4.8
+	num-complex@0.4.6
+	num-integer@0.1.47
+	num-iter@0.1.46
+	num-rational@0.4.2
+	num-traits@0.2.19
+	num@0.4.3
+	num_enum@0.7.6
+	num_enum_derive@0.7.6
+	object@0.40.0
+	once_cell@1.21.4
+	option-operations@0.6.1
+	ordered-stream@0.2.0
+	pango-sys@0.22.11
+	pango@0.22.9
+	parking@2.2.1
+	pastey@0.2.3
+	pin-project-lite@0.2.19
+	piper@0.2.5
+	pkg-config@0.3.34
+	png@0.18.1
+	polling@3.12.0
+	postcard@1.2.0
+	proc-macro-crate@3.5.0
+	proc-macro2@1.0.107
+	pxfm@0.2.2
+	quick-error@2.0.1
+	quick-xml@0.42.0
+	quote@1.0.47
+	r-efi@7.2.0
+	rawler@0.8.0
+	rayon-core@1.13.0
+	rayon@1.12.0
+	rle-decode-fast@1.0.3
+	rsqlite-vfs@0.2.0
+	rusqlite@0.44.0
+	rustc-demangle@0.1.28
+	rustc_version@0.4.1
+	rustix@1.1.6
+	rustversion@1.0.23
+	same-file@1.0.6
+	seccompiler@0.5.0
+	semver@1.0.28
+	serde@1.0.230
+	serde_core@1.0.230
+	serde_derive@1.0.230
+	serde_repr@0.1.21
+	serde_spanned@0.6.9
+	serde_spanned@1.1.3
+	sha2@0.11.3
+	shlex@2.0.1
+	signal-hook-registry@1.4.9
+	simd-adler32@0.3.10
+	slab@0.4.12
+	smallvec@1.16.7
+	soup3-sys@0.9.0
+	soup3@0.9.0
+	sqlite-wasm-rs@0.7.1
+	static_assertions@1.1.0
+	syn@2.0.119
+	syn@3.0.10
+	system-deps@10.0.0
+	system-deps@7.0.8
+	system-deps@9.0.1
+	target-features@0.1.6
+	target-lexicon@0.13.5
+	tempfile@3.27.0
+	thiserror-impl@2.0.21
+	thiserror@2.0.21
+	tiff@0.11.3
+	tinyvec@1.13.3
+	toml@0.8.23
+	toml@1.2.3+spec-1.1.0
+	toml_datetime@0.6.11
+	toml_datetime@1.1.3+spec-1.1.0
+	toml_edit@0.22.27
+	toml_edit@0.25.22+spec-1.1.0
+	toml_parser@1.1.7+spec-1.1.0
+	toml_write@0.1.2
+	toml_writer@1.2.0+spec-1.1.0
+	tracing-attributes@0.1.32
+	tracing-core@0.1.37
+	tracing@0.1.45
+	typenum@1.20.1
+	uds_windows@1.2.1
+	unicode-ident@1.0.27
+	unicode-normalization@0.1.26
+	uuid@1.29.3
+	vcpkg@0.2.15
+	version-compare@0.2.2
+	walkdir@2.5.1
+	walkdir@3.1.1
+	wasi@0.11.1+wasi-snapshot-preview1
+	wasm-bindgen-macro-support@0.2.130
+	wasm-bindgen-macro@0.2.130
+	wasm-bindgen-shared@0.2.130
+	wasm-bindgen@0.2.130
+	weezl@0.1.12
+	winapi-util@0.1.11
+	windows-core@0.62.2
+	windows-implement@0.60.2
+	windows-interface@0.59.3
+	windows-link@0.101.0
+	windows-link@0.2.1
+	windows-result@0.4.1
+	windows-strings@0.5.1
+	windows-sys@0.101.0
+	windows-sys@0.61.2
+	winnow@0.7.15
+	winnow@1.0.5
+	xxhash-rust@0.8.21
+	zbus-lockstep-macros@0.5.2
+	zbus-lockstep@0.5.2
+	zbus@5.19.0
+	zbus_macros@5.19.0
+	zbus_names@4.3.5
+	zbus_xml@5.2.1
+	zcheapstr@1.4.0
+	zerocopy-derive@0.8.66
+	zerocopy@0.8.66
+	zlib-rs@0.6.10
+	zune-core@0.5.5
+	zune-jpeg@0.5.17
+	zvariant@5.15.1
+	zvariant_derive@5.15.1
+	zvariant_utils@4.2.0
+"
+
+RUST_MIN_VER="1.100.0"
+
+inherit cargo xdg
+
+DESCRIPTION="Photo organizer that opens photos only in a sandbox"
+HOMEPAGE="https://github.com/wireless-cable/vernicia"
+SRC_URI="
+	https://github.com/wireless-cable/vernicia/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
+	${CARGO_CRATE_URIS}
+"
+
+LICENSE="GPL-3+"
+# Dependent crate licenses
+LICENSE+="
+	Apache-2.0-with-LLVM-exceptions BSD-2 BSD Boost-1.0 CC0-1.0 ISC
+	LGPL-2.1 MIT MPL-2.0 Unicode-3.0 ZLIB
+"
+# The crate libsqlite3-sys compiles its bundled SQLite into the program.
+LICENSE+=" public-domain"
+SLOT="0"
+KEYWORDS="~amd64"
+# The tests of the helper need a kernel with Landlock, and the UI tests need an X server. The upstream project runs
+# them.
+RESTRICT="test"
+
+RDEPEND="
+	>=dev-libs/glib-2.70:2
+	>=gui-libs/gtk-4.12:4
+	gui-libs/libadwaita:1
+	>=media-libs/graphene-1.10
+	x11-libs/cairo[glib]
+	x11-libs/gdk-pixbuf:2
+	>=x11-libs/pango-1.50
+"
+# The -sys crates look for each library with pkg-config, so the build needs all of them. The programs of this version
+# do not link libheif, GStreamer, libshumate and libsoup, so these are not in RDEPEND.
+# The crate cairo-sys-rs needs cairo-gobject.pc: cairo builds it only with USE=glib.
+# The crate gst-plugin-gtk4 needs gstreamer-gl-1.0.pc. gst-plugins-base builds its OpenGL library only with USE=gles2
+# or USE=opengl.
+DEPEND="${RDEPEND}
+	|| (
+		media-libs/gst-plugins-base:1.0[gles2]
+		media-libs/gst-plugins-base:1.0[opengl]
+	)
+	media-libs/gstreamer:1.0
+	>=media-libs/libheif-1.17
+	media-libs/libshumate:1.0
+	net-libs/libsoup:3.0
+"
+# build.rs runs blueprint-compiler, which reads the typelibs of GTK and libadwaita, and glib-compile-resources of GLib.
+BDEPEND="
+	dev-libs/glib:2
+	>=dev-util/blueprint-compiler-0.16
+	gui-libs/gtk:4[introspection]
+	gui-libs/libadwaita:1[introspection]
+	virtual/pkgconfig
+"
+
+src_compile() {
+	# Default features only: the features it, uitest and perf add test hooks, for example a helper with no sandbox.
+	cargo_src_compile -p vernicia -p vernicia-helper
+}
+
+src_install() {
+	# packaging/stage.sh is the one list of the installed files of a system package.
+	sh packaging/stage.sh "${ED}" "$(cargo_target_dir)" || die
+	einstalldocs
+}
+
+pkg_postinst() {
+	xdg_pkg_postinst
+	elog "vernicia needs Linux 6.12 or later with Landlock turned on. Without it, vernicia opens no photo."
+	elog "Check the version with: uname -r"
+	elog "Check that this output has the word landlock: cat /sys/kernel/security/lsm"
+}

@@ -15,7 +15,7 @@ EGIT_SUBMODULES=()
 S="${WORKDIR}/${P}/host"
 
 LICENSE="GPL-3+"
-# The licenses of the crates: the list of pycargoebuild for the tag v1.1.1 (sjurygg2go-1.1.1.ebuild).
+# The licenses of the crates: the list of pycargoebuild for the tag v1.1.2 (sjurygg2go-1.1.2.ebuild).
 LICENSE+=" MIT Unicode-3.0"
 SLOT="0"
 IUSE="test"
@@ -23,8 +23,8 @@ RESTRICT="!test? ( test )"
 
 # The host connects to sjuryggd on the session bus and starts sjurygg-gtk. The live host works with a release or a
 # live sjurygg. Cargo.lock pins the D-Bus interface of sjurygg, so the user keeps the two packages in step. sjurygg
-# before 1.2.0 has known weaknesses in web casts.
-RDEPEND=">=media-video/sjurygg-1.2.0"
+# before 1.2.1 has known weaknesses in web casts.
+RDEPEND=">=media-video/sjurygg-1.2.1"
 # tests/host.rs starts a private dbus-daemon.
 BDEPEND="test? ( sys-apps/dbus )"
 
@@ -39,14 +39,6 @@ src_unpack() {
 	# does not track, so check first that the lock is tracked.
 	git -C "${S}" ls-files --error-unmatch Cargo.lock >/dev/null || die "the upstream Cargo.lock is not tracked"
 	git -C "${S}" diff --quiet -- Cargo.lock || die "the upstream Cargo.lock is out of date"
-}
-
-src_prepare() {
-	default
-	# tests/host.rs puts the socket of its private dbus-daemon below CARGO_TARGET_TMPDIR. Below
-	# ${WORKDIR}/${P}/host/target the path is longer than the 107 bytes of a unix socket name, and the bus does not
-	# start. ${T} is shorter.
-	export CARGO_TARGET_DIR="${T}/target"
 }
 
 src_install() {
