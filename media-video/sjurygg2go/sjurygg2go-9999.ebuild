@@ -15,7 +15,7 @@ EGIT_SUBMODULES=()
 S="${WORKDIR}/${P}/host"
 
 LICENSE="GPL-3+"
-# The licenses of the crates: the list of pycargoebuild for the tag v1.1.2 (sjurygg2go-1.1.2.ebuild).
+# The licenses of the crates: the list of pycargoebuild for the tag v1.1.5 (sjurygg2go-1.1.5.ebuild).
 LICENSE+=" MIT Unicode-3.0"
 SLOT="0"
 IUSE="test"

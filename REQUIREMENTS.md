@@ -18,7 +18,7 @@ The overlay holds ebuilds, metadata and the tools that check them.
   - [1.1 Requirement format](#11-requirement-format)
   - [1.2 Areas](#12-areas)
 - [2. Product goal](#2-product-goal)
-  - [2.1 Scope of the first release](#21-scope-of-the-first-release)
+  - [2.1 Scope of the overlay](#21-scope-of-the-overlay)
   - [2.2 Non-goals of the first release](#22-non-goals-of-the-first-release)
 - [3. Architecture and platform](#3-architecture-and-platform)
 - [4. Overlay layout and metadata](#4-overlay-layout-and-metadata)
@@ -77,16 +77,21 @@ This project has no device tests (`DT-`) and no user interface.
 A Gentoo user adds the overlay `wireless` and installs a wireless-cable project with `emerge`. The user receives a
 release version, or the live version of the newest source.
 
-### 2.1 Scope of the first release
+### 2.1 Scope of the overlay
 
 - The overlay layout, with `repo_name` `wireless`.
 - The package `media-video/sjurygg`, moved from the overlay `sjurygg`.
 - The package `media-video/sjurygg2go`.
-- The ebuilds of `media-video/sjurygg`: 1.2.1 and 9999. It has no 1.1.0 ebuild and no 1.2.0 ebuild, because these
-  releases have known weaknesses that 1.2.1 fixes.
-- The ebuilds of `media-video/sjurygg2go`: 1.1.0, 1.1.1 and 9999.
-- When a package has a newer release at the time of the first publish, also the ebuild of that release. The first
-  release has no 1.0.0 ebuild.
+- The package `media-gfx/vernicia`.
+- The ebuilds of `media-video/sjurygg`: one for each release, and 9999. Exception: the overlay has no 1.1.0 ebuild
+  and no 1.2.0 ebuild, because these releases have known weaknesses that 1.2.1 fixes.
+- The ebuilds of `media-video/sjurygg2go`: one for each release, and 9999. Exception: the overlay has no 1.1.0, 1.1.1,
+  1.1.2 or 1.1.3 ebuild, because these releases have known weaknesses that 1.1.4 fixes.
+- The ebuilds of `media-gfx/vernicia`: one for each release, and 9999. Exception: the overlay has no 0.1.0 ebuild,
+  because a kill during the first start can block a new library. It has no 0.1.1 ebuild, because a second `Delete` can
+  move another photo to the trash. 0.1.2 has the two fixes.
+- When a package has a newer release at the time of the first publish, also the ebuild of that release. The
+  overlay has no 1.0.0 ebuild of `media-video/sjurygg` and `media-video/sjurygg2go`.
 - The public export to `wireless-cable/wireless-overlay`, with a `pkgcheck` GitHub Action.
 
 ### 2.2 Non-goals of the first release
@@ -234,7 +239,8 @@ release version, or the live version of the newest source.
 > `vernicia-helper` of the repository `wireless-cable/vernicia`, with the default features. It has only the live ebuild
 > until upstream has a release tag.
 > **Acceptance:** `sh tools/gate-container.sh emerge` builds and installs both programs in `/usr/bin`, and
-> `vernicia --help` exits 0. The ebuild does not turn on the features `it`, `uitest` or `perf`.
+> `vernicia --help` exits 0. The ebuild does not turn on the features `it`, `uitest`, `perf` or
+> `locked-pictures`.
 > **Tests:** IT-PKG-020, (planned) MV-PKG-020
 
 > **REQ-PKG-021 (MUST)** — Tests of media-gfx/vernicia.
@@ -257,13 +263,16 @@ release version, or the live version of the newest source.
 > **Requirement:** For each release tag of a package that the overlay ships, the overlay MUST have one ebuild with the
 > version of the tag. The ebuild builds from source. `SRC_URI` holds the tag archive from
 > `https://github.com/wireless-cable/` and the crates (`CRATES`). It SHOULD rename the tag archive with
-> `-> ${P}.tar.gz`. One exception: with the approval of the owner, the overlay has no ebuild for a release with a known
-> weakness that a newer release fixes. The first release has the versions of *Scope of the first release*. It has no
-> 1.0.0 ebuild, and no 1.1.0 ebuild and no 1.2.0 ebuild of `media-video/sjurygg`.
-> **Acceptance:** The version of the ebuild equals the tag without the leading `v`. `SRC_URI` names the tag archive.
-> The files `sjurygg-1.2.1.ebuild`, `sjurygg2go-1.1.0-r1.ebuild` and `sjurygg2go-1.1.1-r1.ebuild` exist. At the
-> first publish, each package has the ebuild of its newest release. No `*-1.0.0.ebuild`, no `sjurygg-1.1.0.ebuild`
-> and no `sjurygg-1.2.0.ebuild` exists.
+> `-> ${P}.tar.gz`. There are three exceptions. The overlay has no 1.0.0 ebuild of `media-video/sjurygg` and
+> `media-video/sjurygg2go`. With the approval of the owner, the overlay has no ebuild for a release with a known
+> weakness that a newer release fixes. For this reason, it has no 1.1.0 ebuild and no 1.2.0 ebuild of
+> `media-video/sjurygg`, and no 1.1.0, 1.1.1, 1.1.2 or 1.1.3 ebuild of `media-video/sjurygg2go`. With the
+> approval of the owner, the overlay has no 0.1.0 ebuild and no 0.1.1 ebuild of `media-gfx/vernicia`. These releases
+> have faults that 0.1.2 does not have.
+> **Acceptance:** The version of the ebuild equals the tag without the leading `v`. A revision (`-r1`) is not part
+> of this comparison. `SRC_URI` names the tag archive. Each package has the ebuild of its newest release. No
+> `sjurygg-1.0.0.ebuild` and no `sjurygg2go-1.0.0.ebuild` exists. No ebuild, with or without a revision, exists for
+> `sjurygg` 1.1.0 and 1.2.0, for `sjurygg2go` 1.1.0, 1.1.1, 1.1.2 and 1.1.3, and for `vernicia` 0.1.0 and 0.1.1.
 > **Tests:** UT-VER-001 (`tools/check-tree.py`, run by `sh tools/gate-container.sh pkgcheck`)
 
 > **REQ-VER-002 (MUST)** — Manifest checksums.
