@@ -5,6 +5,10 @@
 		<email>174428667+wireless-cable@users.noreply.github.com</email>
 		<name>Cable Wireless</name>
 	</maintainer>
+	<use>
+		<flag name="heif">Show and import HEIC photos. The program then has a decoder for HEVC. AVIF photos do not need this flag.</flag>
+		<flag name="vault">Build the code of the locked pictures with its encryption. The commands to lock and show pictures stay off. Without this flag, vernicia refuses a library with a lock or an unlock that did not end.</flag>
+	</use>
 	<upstream>
 		<remote-id type="github">wireless-cable/vernicia</remote-id>
 	</upstream>

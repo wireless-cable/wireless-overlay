@@ -89,7 +89,8 @@ release version, or the live version of the newest source.
   1.1.2 or 1.1.3 ebuild, because these releases have known weaknesses that 1.1.4 fixes.
 - The ebuilds of `media-gfx/vernicia`: one for each release, and 9999. Exception: the overlay has no 0.1.0 ebuild,
   because a kill during the first start can block a new library. It has no 0.1.1 ebuild, because a second `Delete` can
-  move another photo to the trash. 0.1.2 has the two fixes.
+  move another photo to the trash. It has no 0.1.2 ebuild, because this release has a crate that its author withdrew.
+  0.2.0 has none of these faults.
 - When a package has a newer release at the time of the first publish, also the ebuild of that release. The
   overlay has no 1.0.0 ebuild of `media-video/sjurygg` and `media-video/sjurygg2go`.
 - The public export to `wireless-cable/wireless-overlay`, with a `pkgcheck` GitHub Action.
@@ -236,11 +237,12 @@ release version, or the live version of the newest source.
 
 > **REQ-PKG-020 (MUST)** — Package media-gfx/vernicia.
 > **Requirement:** The overlay MUST have the package `media-gfx/vernicia`. It builds only `vernicia` and
-> `vernicia-helper` of the repository `wireless-cable/vernicia`, with the default features. It has only the live ebuild
-> until upstream has a release tag.
+> `vernicia-helper` of the repository `wireless-cable/vernicia`, with the default features. The USE flag `vault` (on by
+> default) builds `vernicia` with the feature `vault`. The USE flag `heif` (on by default) builds `vernicia-helper` with
+> the feature `heic`. The package has only the live ebuild until upstream has a release tag.
 > **Acceptance:** `sh tools/gate-container.sh emerge` builds and installs both programs in `/usr/bin`, and
-> `vernicia --help` exits 0. The ebuild does not turn on the features `it`, `uitest`, `perf` or
-> `locked-pictures`.
+> `vernicia --help` exits 0. A build with `USE=-vault` and a build with `USE=-heif` also pass. The ebuild
+> does not turn on the features `it`, `uitest`, `perf` or `locked-pictures`.
 > **Tests:** IT-PKG-020, (planned) MV-PKG-020
 
 > **REQ-PKG-021 (MUST)** — Tests of media-gfx/vernicia.
@@ -267,12 +269,13 @@ release version, or the live version of the newest source.
 > `media-video/sjurygg2go`. With the approval of the owner, the overlay has no ebuild for a release with a known
 > weakness that a newer release fixes. For this reason, it has no 1.1.0 ebuild and no 1.2.0 ebuild of
 > `media-video/sjurygg`, and no 1.1.0, 1.1.1, 1.1.2 or 1.1.3 ebuild of `media-video/sjurygg2go`. With the
-> approval of the owner, the overlay has no 0.1.0 ebuild and no 0.1.1 ebuild of `media-gfx/vernicia`. These releases
-> have faults that 0.1.2 does not have.
+> approval of the owner, the overlay has no 0.1.0, 0.1.1 or 0.1.2 ebuild of `media-gfx/vernicia`. These releases
+> have faults that 0.2.0 does not have.
 > **Acceptance:** The version of the ebuild equals the tag without the leading `v`. A revision (`-r1`) is not part
 > of this comparison. `SRC_URI` names the tag archive. Each package has the ebuild of its newest release. No
 > `sjurygg-1.0.0.ebuild` and no `sjurygg2go-1.0.0.ebuild` exists. No ebuild, with or without a revision, exists for
-> `sjurygg` 1.1.0 and 1.2.0, for `sjurygg2go` 1.1.0, 1.1.1, 1.1.2 and 1.1.3, and for `vernicia` 0.1.0 and 0.1.1.
+> `sjurygg` 1.1.0 and 1.2.0, for `sjurygg2go` 1.1.0, 1.1.1, 1.1.2 and 1.1.3, and for `vernicia` 0.1.0,
+> 0.1.1 and 0.1.2.
 > **Tests:** UT-VER-001 (`tools/check-tree.py`, run by `sh tools/gate-container.sh pkgcheck`)
 
 > **REQ-VER-002 (MUST)** — Manifest checksums.
@@ -468,7 +471,9 @@ release version, or the live version of the newest source.
 > keywords of the tree, and no release ebuild depends on a live ebuild. The dependencies come as stable binary packages
 > from the Gentoo binhost, with a signature check. A dependency with no matching binary package builds from the Manifest-pinned source of the snapshot. Each `emerge -p` line of this document means this setting. A live
 > `-9999` ebuild builds only when its upstream repository is reachable. The ebuild of `media-video/sjurygg` has
-> `RESTRICT="test"` (REQ-PKG-006). For this package the build check proves the build only.
+> `RESTRICT="test"` (REQ-PKG-006). For this package the build check proves the build only. The build MUST also pass with
+> each non-default USE setting that `use_builds` in `tools/gate-container.sh` lists for the package, for example
+> `media-video/sjurygg[kde]`.
 > **Acceptance:** `sh tools/gate-container.sh emerge` exits 0.
 > **Tests:** (planned) IT-TST-001
 

@@ -26,7 +26,6 @@ CRATES="
 	async-task@4.8.0
 	async-trait@0.1.92
 	atomic-waker@1.1.2
-	atomic_refcell@0.1.14
 	atspi-common@0.14.0
 	atspi-connection@0.14.0
 	atspi-proxies@0.14.0
@@ -100,7 +99,7 @@ CRATES="
 	fdeflate@0.3.7
 	ff@0.14.0
 	fiat-crypto@0.3.0
-	field-offset@0.3.7
+	field-offset@0.3.8
 	find-crate@0.6.3
 	find-msvc-tools@0.1.18
 	flate2@1.1.11
@@ -109,7 +108,6 @@ CRATES="
 	fluent-syntax@0.12.0
 	fluent@0.17.0
 	foldhash@0.2.0
-	four-cc@0.4.0
 	futures-channel@0.3.34
 	futures-core@0.3.34
 	futures-executor@0.3.34
@@ -123,8 +121,6 @@ CRATES="
 	gdk-pixbuf-sys@0.22.9
 	gdk-pixbuf@0.22.11
 	gdk4-sys@0.11.5
-	gdk4-win32-sys@0.11.5
-	gdk4-win32@0.11.5
 	gdk4@0.11.5
 	getrandom@0.4.4
 	gif@0.14.2
@@ -143,22 +139,6 @@ CRATES="
 	group@0.14.0
 	gsk4-sys@0.11.5
 	gsk4@0.11.5
-	gst-plugin-gtk4@0.15.2
-	gst-plugin-version-helper@0.8.4
-	gstreamer-app-sys@0.25.4
-	gstreamer-app@0.25.2
-	gstreamer-audio-sys@0.25.4
-	gstreamer-audio@0.25.4
-	gstreamer-base-sys@0.25.4
-	gstreamer-base@0.25.4
-	gstreamer-gl-sys@0.25.4
-	gstreamer-gl@0.25.4
-	gstreamer-pbutils-sys@0.25.4
-	gstreamer-pbutils@0.25.4
-	gstreamer-sys@0.25.4
-	gstreamer-video-sys@0.25.4
-	gstreamer-video@0.25.4
-	gstreamer@0.25.4
 	gtk4-macros@0.11.5
 	gtk4-sys@0.11.5
 	gtk4@0.11.5
@@ -167,6 +147,11 @@ CRATES="
 	hashbrown@0.17.2
 	hashlink@0.12.3
 	heck@0.5.0
+	heifer-av1-dec@1.10.0
+	heifer-core@1.1.0
+	heifer-hevc-dec@1.11.0
+	heifer-isobmff@1.11.0
+	heifer@1.11.0
 	hermit-abi@0.5.3
 	hex@0.4.3
 	hkdf@0.13.0
@@ -182,14 +167,11 @@ CRATES="
 	image-webp@0.2.5
 	image@0.25.10
 	indexmap@2.15.0
-	inotify-sys@0.1.8
-	inotify@0.11.5
 	inout@0.2.6
 	intl-memoizer@0.5.3
 	intl_pluralrules@7.0.2
 	io_tee@0.1.1
 	itertools@0.14.0
-	itertools@0.15.0
 	js-sys@0.3.107
 	jxl-bitstream@1.1.0
 	jxl-coding@1.0.1
@@ -207,9 +189,6 @@ CRATES="
 	kamadak-exif@0.6.2
 	keccak@0.2.4
 	kem@0.3.0
-	kqueue-sys@1.1.2
-	kqueue@1.2.1
-	kstring@2.0.5
 	landlock@0.4.8
 	lazy_static@1.5.1
 	libadwaita-sys@0.9.2
@@ -217,10 +196,6 @@ CRATES="
 	libc@0.2.191
 	libflate@2.3.3
 	libflate_lz77@2.3.0
-	libheif-rs@3.1.0
-	libheif-sys@5.4.0+1.23.7
-	libshumate-sys@0.8.1
-	libshumate@0.8.1
 	libsqlite3-sys@0.41.0
 	linux-raw-sys@0.12.1
 	litrs@1.1.0
@@ -234,19 +209,14 @@ CRATES="
 	mime_guess@2.0.5
 	miniz_oxide@0.8.9
 	miniz_oxide@0.9.1
-	mio@1.2.6
 	ml-kem@0.3.8
 	module-lattice@0.2.7
 	moxcms@0.8.2
-	moxcms@0.9.3
-	muldiv@1.0.1
 	multiversion-macros@0.8.1
 	multiversion@0.8.1
 	mutate_once@0.1.2
 	no_std_io2@0.9.4
 	nom@8.0.0
-	notify-types@2.3.1
-	notify@9.0.1
 	num-bigint@0.4.8
 	num-complex@0.4.6
 	num-integer@0.1.47
@@ -258,7 +228,6 @@ CRATES="
 	num_enum_derive@0.7.6
 	object@0.40.0
 	once_cell@1.21.4
-	option-operations@0.6.1
 	ordered-stream@0.2.0
 	p256@0.14.0
 	p384@0.14.0
@@ -268,7 +237,6 @@ CRATES="
 	parking@2.2.1
 	parking_lot@0.12.5
 	parking_lot_core@0.9.12
-	pastey@0.2.3
 	pbkdf2@0.13.0
 	pin-project-internal@1.2.0
 	pin-project-lite@0.2.19
@@ -331,8 +299,6 @@ CRATES="
 	simd-adler32@0.3.10
 	slab@0.4.12
 	smallvec@1.16.7
-	soup3-sys@0.9.0
-	soup3@0.9.0
 	spki@0.8.1
 	sponge-cursor@0.1.0
 	sqlite-wasm-rs@0.7.1
@@ -341,7 +307,6 @@ CRATES="
 	subtle@2.6.1
 	syn@2.0.119
 	syn@3.0.10
-	system-deps@10.0.0
 	system-deps@7.0.8
 	system-deps@9.0.1
 	target-features@0.1.6
@@ -381,8 +346,6 @@ CRATES="
 	vcpkg@0.2.15
 	version-compare@0.2.2
 	walkdir@2.5.1
-	walkdir@3.1.1
-	wasi@0.11.1+wasi-snapshot-preview1
 	wasm-bindgen-macro-support@0.2.130
 	wasm-bindgen-macro@0.2.130
 	wasm-bindgen-shared@0.2.130
@@ -403,7 +366,6 @@ CRATES="
 	wnaf@0.14.1
 	x-wing@0.1.1
 	x25519-dalek@3.0.0
-	xxhash-rust@0.8.21
 	zbus-lockstep-macros@0.5.2
 	zbus-lockstep@0.5.2
 	zbus@5.19.0
@@ -427,7 +389,7 @@ CRATES="
 
 RUST_MIN_VER="1.100.0"
 
-inherit cargo xdg
+inherit cargo optfeature xdg
 
 DESCRIPTION="Photo organizer that opens photos only in a sandbox"
 HOMEPAGE="https://github.com/wireless-cable/vernicia"
@@ -439,42 +401,30 @@ SRC_URI="
 LICENSE="GPL-3+"
 # Dependent crate licenses
 LICENSE+="
-	Apache-2.0-with-LLVM-exceptions BSD-2 BSD Boost-1.0 CC0-1.0 ISC
-	LGPL-2.1 MIT MPL-2.0 Unicode-3.0 ZLIB
+	Apache-2.0-with-LLVM-exceptions BSD-2 BSD LGPL-2.1 MIT Unicode-3.0
+	ZLIB
 	|| ( Apache-2.0 GPL-2 )
 "
 # The crate libsqlite3-sys compiles its bundled SQLite into the program.
 LICENSE+=" public-domain"
 SLOT="0"
 KEYWORDS="~amd64"
+IUSE="+heif +vault"
 # The tests of the helper need a kernel with Landlock, and the UI tests need an X server. The upstream project runs
 # them.
 RESTRICT="test"
 
+# The crate cairo-sys-rs needs cairo-gobject.pc: cairo builds it only with USE=glib.
 RDEPEND="
 	>=dev-libs/glib-2.70:2
-	>=gui-libs/gtk-4.12:4
-	gui-libs/libadwaita:1
+	>=gui-libs/gtk-4.18:4
+	>=gui-libs/libadwaita-1.7:1
 	>=media-libs/graphene-1.10
 	x11-libs/cairo[glib]
 	x11-libs/gdk-pixbuf:2
 	>=x11-libs/pango-1.50
 "
-# The -sys crates look for each library with pkg-config, so the build needs all of them. The programs of this version
-# do not link libheif, GStreamer, libshumate and libsoup, so these are not in RDEPEND.
-# The crate cairo-sys-rs needs cairo-gobject.pc: cairo builds it only with USE=glib.
-# The crate gst-plugin-gtk4 needs gstreamer-gl-1.0.pc. gst-plugins-base builds its OpenGL library only with USE=gles2
-# or USE=opengl.
-DEPEND="${RDEPEND}
-	|| (
-		media-libs/gst-plugins-base:1.0[gles2]
-		media-libs/gst-plugins-base:1.0[opengl]
-	)
-	media-libs/gstreamer:1.0
-	>=media-libs/libheif-1.17
-	media-libs/libshumate:1.0
-	net-libs/libsoup:3.0
-"
+DEPEND="${RDEPEND}"
 # build.rs runs blueprint-compiler, which reads the typelibs of GTK and libadwaita, and glib-compile-resources of GLib.
 BDEPEND="
 	dev-libs/glib:2
@@ -485,11 +435,14 @@ BDEPEND="
 "
 
 src_compile() {
-	# Default features only: the features it, uitest and perf add test hooks, for example a helper with no sandbox.
+	# The only default feature of vernicia is vault, and the only one of vernicia-helper is heic. Two commands, because
+	# --no-default-features applies to each package of its command.
+	# No other feature: the features it, uitest and perf add test hooks, for example a helper with no sandbox.
 	# The feature locked-pictures also stays off: upstream keeps it off until a test on a real desktop.
 	# With it, USE=debug has a fault: a debug build of the crate rust-embed (through age) reads its files at run time from
 	# the build folder, which is gone after the install.
-	cargo_src_compile -p vernicia -p vernicia-helper
+	cargo_src_compile -p vernicia $(usex vault "" --no-default-features)
+	cargo_src_compile -p vernicia-helper $(usex heif "" --no-default-features)
 }
 
 src_install() {
@@ -503,12 +456,13 @@ pkg_postinst() {
 	elog "vernicia needs Linux 6.12 or later with Landlock turned on. Without it, vernicia opens no photo."
 	elog "Check the version with: uname -r"
 	elog "Check that this output has the word landlock: cat /sys/kernel/security/lsm"
+	optfeature "photos and videos on a television or another device in your network" media-video/sjurygg
 	local v
 	for v in ${REPLACING_VERSIONS}; do
-		if ver_test "${v}" -lt 0.1.2; then
-			elog "The first start of this version changes the library database. After that, vernicia 0.1.1 and"
-			elog "older versions refuse to open the library. vernicia first writes a backup of the old database:"
-			elog ".vernicia/backup/vernicia-v4.db in the library folder."
+		if ver_test "${v}" -lt 0.2.0; then
+			elog "The first start of this version changes the library database. After that, vernicia 0.1.2 and"
+			elog "older versions refuse to open the library. vernicia first writes backups to .vernicia/backup"
+			elog "in the library folder. The backup for vernicia 0.1.2 is vernicia-v6.db."
 			break
 		fi
 	done
