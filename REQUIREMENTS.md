@@ -237,12 +237,12 @@ release version, or the live version of the newest source.
 
 > **REQ-PKG-020 (MUST)** — Package media-gfx/vernicia.
 > **Requirement:** The overlay MUST have the package `media-gfx/vernicia`. It builds only `vernicia` and
-> `vernicia-helper` of the repository `wireless-cable/vernicia`, with the default features. The USE flag `vault` (on by
-> default) builds `vernicia` with the feature `vault`. The USE flag `heif` (on by default) builds `vernicia-helper` with
-> the feature `heic`. The package has only the live ebuild until upstream has a release tag.
+> `vernicia-helper` of the repository `wireless-cable/vernicia`, with the default features. The USE flag `vault` (on
+> by default) builds `vernicia` with the features `vault` and `locked-pictures`. The USE flag `heif` (on by default)
+> builds `vernicia-helper` with the feature `heic`. The 0.2.0 ebuild builds without `locked-pictures`.
 > **Acceptance:** `sh tools/gate-container.sh emerge` builds and installs both programs in `/usr/bin`, and
-> `vernicia --help` exits 0. A build with `USE=-vault` and a build with `USE=-heif` also pass. The ebuild
-> does not turn on the features `it`, `uitest`, `perf` or `locked-pictures`.
+> `vernicia --help` exits 0. A build with `USE=-vault` and a build with `USE=-heif` also pass. The ebuild does not
+> turn on the features `it`, `uitest` or `perf`.
 > **Tests:** IT-PKG-020, (planned) MV-PKG-020
 
 > **REQ-PKG-021 (MUST)** — Tests of media-gfx/vernicia.

@@ -46,7 +46,7 @@
    ```
 
 `media-video/sjurygg` has the USE flags `kde` (Dolphin and Plasma) and `nautilus`. `media-gfx/vernicia` has the USE flags
-`heif` (HEIC photos) and `vault` (the code of the locked pictures). Both are on by default.
+`heif` (HEIC photos) and `vault` (locked pictures). Both are on by default.
 
 To run, `media-gfx/vernicia` needs Linux 6.12 or later with Landlock turned on. `uname -r` shows the version. The output
 of `cat /sys/kernel/security/lsm` must have the word `landlock`.

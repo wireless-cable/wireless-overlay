@@ -13,11 +13,14 @@ EGIT_REPO_URI="https://github.com/wireless-cable/vernicia.git"
 EGIT_SUBMODULES=()
 
 LICENSE="GPL-3+"
-# The licenses of the crates: the list of pycargoebuild for the tag v0.2.0 (vernicia-0.2.0.ebuild).
+# The licenses of the crates: the list of pycargoebuild for the tag v0.2.1 (vernicia-0.2.1.ebuild).
 # public-domain: the crate libsqlite3-sys compiles its bundled SQLite into the program.
 LICENSE+=" Apache-2.0-with-LLVM-exceptions BSD-2 BSD LGPL-2.1 MIT Unicode-3.0 ZLIB || ( Apache-2.0 GPL-2 ) public-domain"
 SLOT="0"
 IUSE="+heif +vault"
+# A debug build of the crate rust-embed (through age) reads its files at run time from the build folder, which is gone
+# after the install. Then age panics at the first text that it loads.
+REQUIRED_USE="debug? ( !vault )"
 # The tests of the helper need a kernel with Landlock, and the UI tests need an X server. The upstream project runs
 # them.
 RESTRICT="test"
@@ -56,12 +59,9 @@ src_unpack() {
 }
 
 src_compile() {
-	# The only default feature of vernicia is vault, and the only one of vernicia-helper is heic. Two commands, because
-	# --no-default-features applies to each package of its command.
+	# The default features of vernicia are vault and locked-pictures. The one of vernicia-helper is heic. Two
+	# commands, because --no-default-features applies to each package of its command.
 	# No other feature: the features it, uitest and perf add test hooks, for example a helper with no sandbox.
-	# The feature locked-pictures also stays off: upstream keeps it off until a test on a real desktop.
-	# With it, USE=debug has a fault: a debug build of the crate rust-embed (through age) reads its files at run time from
-	# the build folder, which is gone after the install.
 	cargo_src_compile -p vernicia $(usex vault "" --no-default-features)
 	cargo_src_compile -p vernicia-helper $(usex heif "" --no-default-features)
 }
@@ -77,6 +77,10 @@ pkg_postinst() {
 	elog "vernicia needs Linux 6.12 or later with Landlock turned on. Without it, vernicia opens no photo."
 	elog "Check the version with: uname -r"
 	elog "Check that this output has the word landlock: cat /sys/kernel/security/lsm"
+	if use vault; then
+		elog "Use the locked pictures only with copies of your pictures. The encryption library is a beta version."
+		elog "A fault can lose pictures or show them."
+	fi
 	optfeature "photos and videos on a television or another device in your network" media-video/sjurygg
 	local v
 	for v in ${REPLACING_VERSIONS}; do
